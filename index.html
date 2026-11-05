@@ -1578,7 +1578,7 @@
       {id:86,name:"Larsen Jewellery",cat:"Jewellery",icon:"ring",desc:"Jeweller in Melbourne CBD.",price:'',rating:0,reviews:0,location:'Melbourne',suburb:"Melbourne CBD",website:"https://www.larsenjewellery.com.au",style:[],packages:'',availability:'unclaimed',unclaimed:true,color:BANNERS[3],gallery:[]},
       {id:87,name:"Rings of Melbourne",cat:"Jewellery",icon:"ring",desc:"Wedding rings in Port Melbourne.",price:'',rating:0,reviews:0,location:'Melbourne',suburb:"Port Melbourne",website:"https://ringsofmelbourne.com.au/",style:[],packages:'',availability:'unclaimed',unclaimed:true,color:BANNERS[3],gallery:[]},
       {id:88,name:"Australian Wedding Rings",cat:"Jewellery",icon:"ring",desc:"Wedding bands sold online to Melbourne couples.",price:'',rating:0,reviews:0,location:'Melbourne',suburb:"",website:"https://australianweddingrings.com.au/",style:[],packages:'',availability:'unclaimed',unclaimed:true,color:BANNERS[3],gallery:[]},
-      {id:90,name:"Eleni Michaela Photography",cat:"Photography",icon:"camera",desc:"Relaxed, natural and personal wedding photography. Genuine laughs, happy tears and all the in-between moments, captured by a friendly photographer who makes you feel at ease. Happy to travel across Victoria.",price:'Custom quotes',rating:0,reviews:0,location:'Melbourne',style:['Relaxed','Natural','Personal'],packages:'Custom quotes',availability:'available',color:BANNERS[1],gallery:['images/vendors/Eleni1.jpg','images/vendors/Eleni2.jpg','images/vendors/Eleni3.jpg','images/vendors/Eleni4.jpg','images/vendors/Eleni5.jpg','images/vendors/Eleni6.jpg','images/vendors/Eleni7.jpg','images/vendors/Eleni8.jpg','images/vendors/Eleni9.jpg']},
+      {id:90,name:"Eleni Michaela Photography",cat:"Photography",icon:"camera",desc:"Relaxed, natural and personal wedding photography. Genuine laughs, happy tears and all the in-between moments, captured by a friendly photographer who makes you feel at ease. Happy to travel across Victoria.",price:'Custom quotes',rating:0,reviews:0,location:'Melbourne',style:['Relaxed','Natural','Personal'],packages:'Custom quotes',availability:'available',color:BANNERS[1],gallery:['images/vendors/Eleni1.jpg','images/vendors/Eleni2.jpg','images/vendors/Eleni3.jpg','images/vendors/Eleni4.jpg','images/vendors/Eleni5.jpg','images/vendors/Eleni6.jpg','images/vendors/Eleni7.jpg','images/vendors/Eleni8.jpg','images/vendors/Eleni9.jpg'],galleryPos:['50% 58%','50% 32%','50% 35%','50% 37%','50% 45%','50% 50%','50% 50%','50% 40%','50% 45%']},
     ];
 
     let activeFilter = 'All';
@@ -1715,7 +1715,7 @@
       const hasBannerPhoto = v.gallery && v.gallery.length > 0;
       return `<div class="vcard" onclick="openModal(${v.id})">
         <div class="vcard-banner" style="background:${v.color}">
-          ${hasBannerPhoto ? `<img src="${v.gallery[0]}" alt="${v.name}" onerror="this.style.display='none';this.parentElement.style.justifyContent='center';">` : v.unclaimed ? `<div class="vcard-mono"><span class="vcard-mono-ico">${vendorIcon(v.icon)}</span><span class="vcard-mono-init">${initials(v.name)}</span><span class="vcard-mono-cat">${v.suburb || 'Melbourne'}</span></div><img class="vcard-illus" src="${illusSrc(v.cat, v.id)}" alt="Illustration for ${v.cat}" loading="lazy" onerror="this.remove()">` :`<div class="vcard-icon">${vendorIcon(v.icon)}</div>`}
+          ${hasBannerPhoto ? `<img src="${v.gallery[0]}" alt="${v.name}" style="object-position:${galleryPos(v,0)}" onerror="this.style.display='none';this.parentElement.style.justifyContent='center';">` : v.unclaimed ? `<div class="vcard-mono"><span class="vcard-mono-ico">${vendorIcon(v.icon)}</span><span class="vcard-mono-init">${initials(v.name)}</span><span class="vcard-mono-cat">${v.suburb || 'Melbourne'}</span></div><img class="vcard-illus" src="${illusSrc(v.cat, v.id)}" alt="Illustration for ${v.cat}" loading="lazy" onerror="this.remove()">` :`<div class="vcard-icon">${vendorIcon(v.icon)}</div>`}
           <span class="vbadge ${badgeCls(v.availability)}">${badgeLbl(v.availability)}</span>
         </div>
         <div class="vcard-body">
@@ -1775,10 +1775,10 @@
       const galleryHTML = v.gallery && v.gallery.length ? `
         <div class="vendor-gallery">
           <p class="gallery-label">Gallery</p>
-          <img id="galleryMain-${v.id}" class="gallery-main" src="${v.gallery[0]}" alt="${v.name} gallery" onerror="this.style.display='none'; document.getElementById('galleryPlaceholder-${v.id}').style.display='flex'">
+          <img id="galleryMain-${v.id}" class="gallery-main" src="${v.gallery[0]}" style="object-position:${galleryPos(v,0)}" alt="${v.name} gallery" onerror="this.style.display='none'; document.getElementById('galleryPlaceholder-${v.id}').style.display='flex'">
           <div id="galleryPlaceholder-${v.id}" class="gallery-main-placeholder" style="display:none;">No photos uploaded yet</div>
           <div class="gallery-thumbs">
-            ${v.gallery.map((img, i) => `<img class="gallery-thumb ${i === 0 ? 'active' : ''}" src="${img}" alt="Photo ${i+1}" onclick="switchGalleryImg('${img}', this, '${v.id}')" onerror="this.style.display='none'">`).join('')}
+            ${v.gallery.map((img, i) => `<img class="gallery-thumb ${i === 0 ? 'active' : ''}" src="${img}" alt="Photo ${i+1}" style="object-position:${galleryPos(v,i)}" onclick="switchGalleryImg('${img}', this, '${v.id}', '${galleryPos(v,i)}')" onerror="this.style.display='none'">`).join('')}
           </div>
         </div>` : '';
       document.getElementById('modal').innerHTML = `
@@ -1817,10 +1817,11 @@
       document.getElementById('modalOverlay').classList.add('open');
     }
 
-    function switchGalleryImg(src, thumb, vendorId) {
+    function galleryPos(v, i) { return (v.galleryPos && v.galleryPos[i]) || '50% 50%'; }
+    function switchGalleryImg(src, thumb, vendorId, pos) {
       const main = document.getElementById('galleryMain-' + vendorId);
       const placeholder = document.getElementById('galleryPlaceholder-' + vendorId);
-      if (main) { main.src = src; main.style.display = 'block'; if (placeholder) placeholder.style.display = 'none'; }
+      if (main) { main.src = src; main.style.objectPosition = pos || '50% 50%'; main.style.display = 'block'; if (placeholder) placeholder.style.display = 'none'; }
       document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
       thumb.classList.add('active');
     }
