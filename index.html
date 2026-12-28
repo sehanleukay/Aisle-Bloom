@@ -855,9 +855,7 @@
           <a href="#" class="btn-outline" style="color:#fffaf0;border-color:rgba(220,175,70,0.6);" onclick="showSection('pricing', document.querySelectorAll('.ptab')[2]); return false;">See pricing</a>
         </div>
         <div class="hero-stats" style="border-top-color:rgba(210,175,80,0.35);">
-          <div><span class="hero-stat-num" style="color:#f5ede0;font-size:40px;font-weight:600;display:block;">120+</span><span class="hero-stat-lbl" style="color:#f5ede0;font-size:10px;font-weight:300;letter-spacing:0.14em;text-transform:uppercase;">Verified vendors</span></div>
           <div><span class="hero-stat-num" style="color:#f5ede0;font-size:40px;font-weight:600;display:block;">8</span><span class="hero-stat-lbl" style="color:#f5ede0;font-size:10px;font-weight:300;letter-spacing:0.14em;text-transform:uppercase;">Categories</span></div>
-          <div><span class="hero-stat-num" style="color:#f5ede0;font-size:40px;font-weight:600;display:block;">500+</span><span class="hero-stat-lbl" style="color:#f5ede0;font-size:10px;font-weight:300;letter-spacing:0.14em;text-transform:uppercase;">Happy couples</span></div>
         </div>
       </div>
     </section>
@@ -907,7 +905,6 @@
         <p class="section-eyebrow reveal">Couples love us</p>
         <h2 class="section-title reveal reveal-delay-1">Real stories from <em>real weddings</em></h2>
         <div class="gold-divider reveal reveal-delay-2"></div>
-        <p class="section-sub">Over 500 couples have used Aisle &amp; Bloom to plan their perfect day.</p>
         <div class="testimonials-grid">
           <div class="tcard reveal reveal-delay-1"><div class="tcard-stars">★★★★★</div><p class="tcard-quote">"We found our photographer, florist, and caterer all in one afternoon. Having everything in one place made the whole process so much less overwhelming."</p><p class="tcard-author"><strong>Sophie &amp; James</strong> · Married March 2026</p></div>
           <div class="tcard reveal reveal-delay-2"><div class="tcard-stars">★★★★★</div><p class="tcard-quote">"The availability badges were a game changer. We didn't waste a single enquiry on a vendor who couldn't do our date — saved us so much back and forth."</p><p class="tcard-author"><strong>Mia &amp; Tom</strong> · Married January 2026</p></div>
@@ -1157,9 +1154,6 @@
           <div class="pb-row"><span>38% of budget used</span><span>$17,750 remaining</span></div>
           <p class="lock-note">🔒 Unlock the full tracker for all your chosen vendors</p>
         </div>
-        <div style="max-width:540px;margin:2rem auto 0;background:var(--blush);border-radius:16px;padding:1.5rem;text-align:center;border:0.5px solid var(--border)">
-          <p style="font-size:13px;color:var(--mid);line-height:1.7"><strong style="color:var(--charcoal)">30-day money-back guarantee.</strong> If you purchase and decide it's not right for you within 30 days, we'll refund you in full — no questions asked.</p>
-        </div>
 
         <!-- Enquiry + Payment Form -->
                 <div id="bt-enquiry-form" style="max-width:540px;margin:2rem auto 0;">
@@ -1175,7 +1169,7 @@
               onclick="btSubmitEnquiry(event)">
               Unlock budget tracker — Pay $299
             </a>
-            <p style="font-size:11px;color:var(--light);text-align:center;margin-top:0.75rem;">Secure payment via Stripe · 30-day money-back guarantee</p>
+            <p style="font-size:11px;color:var(--light);text-align:center;margin-top:0.75rem;">Secure payment via Stripe</p>
           </div>
           <div id="btEnqThanks" style="display:none;background:white;border:0.5px solid var(--border);border-radius:16px;padding:2rem;text-align:center;">
             <div style="font-size:40px;margin-bottom:0.75rem;">✓</div>
@@ -1455,21 +1449,22 @@
           <h4>Company</h4>
           <ul>
             <li><a href="https://www.instagram.com/aisleandbloomau" target="_blank" rel="noopener">Instagram</a></li>
-            <li><a href="#">About us</a></li>
             <li><a href="#" onclick="showSection('pricing', document.querySelectorAll('.ptab')[2]); return false;">Pricing</a></li>
             <li><a href="#" onclick="showSection('vendors', document.querySelectorAll('.ptab')[3]); return false;">List your business</a></li>
             <li><a href="#" onclick="showSection('faq', document.querySelectorAll('.ptab')[4]); return false;">FAQ</a></li>
             <li><a href="mailto:infoaislebloom@gmail.com">Contact</a></li>
-            <li><a href="#">Privacy policy</a></li>
-            <li><a href="#">Terms of use</a></li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="terms.html">Terms of use</a></li>
+            <li><a href="?page=unsubscribe" onclick="openUnsubscribe(); return false;">Unsubscribe</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <p class="footer-copy">© 2026 Aisle &amp; Bloom (ABN 52 326 516 070). All rights reserved. The design, content, code, vendor listings, and all other material on this website are the exclusive intellectual property of Aisle &amp; Bloom (ABN 52 326 516 070). Unauthorised reproduction, distribution, copying, scraping, or use of any material from this website — in whole or in part — without prior written consent is strictly prohibited and may constitute an infringement of copyright under the Copyright Act 1968 (Cth).</p>
         <div class="footer-links">
-          <a href="#">Privacy</a>
-          <a href="#">Terms</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="?page=unsubscribe" onclick="openUnsubscribe(); return false;">Unsubscribe</a>
           <a href="mailto:infoaislebloom@gmail.com">Contact</a>
         </div>
       </div>
@@ -1853,6 +1848,48 @@
       }
     }
 
+    /* ── UNSUBSCRIBE ── */
+    function openUnsubscribe() {
+      document.getElementById('modal').innerHTML = `
+        <div class="modal-body">
+          <p class="modal-name">Unsubscribe</p>
+          <div id="unsubForm">
+            <p class="modal-desc">Enter the email address you want us to stop sending marketing emails to.</p>
+            <input type="email" id="unsub-email" class="enq-input" placeholder="Email address" aria-label="Email address">
+            <div class="modal-actions" style="margin-top:0.75rem">
+              <button class="mbtn-primary" id="unsubBtn" onclick="submitUnsubscribe()">Unsubscribe me</button>
+              <button class="mbtn-secondary" onclick="closeModal()">Close</button>
+            </div>
+          </div>
+          <div id="unsubThanks" style="display:none">
+            <p class="modal-desc">Your request has been sent. We will remove your address within 5 business days.</p>
+            <button class="mbtn-secondary" onclick="closeModal()">Close</button>
+          </div>
+        </div>`;
+      document.getElementById('modalOverlay').classList.add('open');
+    }
+
+    async function submitUnsubscribe() {
+      const input = document.getElementById('unsub-email');
+      const email = input.value.trim();
+      if (!email || !input.checkValidity()) { showToast('Please enter a valid email address.'); return; }
+      const btn = document.getElementById('unsubBtn');
+      btn.textContent = 'Sending…'; btn.disabled = true;
+      try {
+        const res = await fetch('https://formspree.io/f/xrejawyp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ email, _subject: 'UNSUBSCRIBE request — ' + email })
+        });
+        if (!res.ok) throw new Error('Request failed');
+        document.getElementById('unsubForm').style.display = 'none';
+        document.getElementById('unsubThanks').style.display = 'block';
+      } catch (e) {
+        showToast('Something went wrong. Please email infoaislebloom@gmail.com.');
+        btn.textContent = 'Unsubscribe me'; btn.disabled = false;
+      }
+    }
+
     function closeModal(e) {
       if (!e || e.target === document.getElementById('modalOverlay'))
         document.getElementById('modalOverlay').classList.remove('open');
@@ -2150,6 +2187,9 @@
       // Apply sec-transition to initial home section
       const home = document.getElementById('sec-home');
       if (home) { home.classList.add('sec-transition'); }
+
+      // Email unsubscribe link: ?page=unsubscribe
+      if (new URLSearchParams(location.search).get('page') === 'unsubscribe') openUnsubscribe();
 
       // Deep links: ?page=rings or #rings opens that tab directly
       try {
